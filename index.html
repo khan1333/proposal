@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shaista 💖</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {height:100vh; overflow:hidden; font-family:'Segoe UI', sans-serif; background:linear-gradient(135deg, #1d2671, #c33764);}
+
+/* CARD */
+.card {
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    padding:35px;
+    width:320px;
+    border-radius:20px;
+    text-align:center;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.1);
+    color:white;
+    box-shadow:0 0 30px rgba(255,255,255,0.2);
+}
+
+img {width:110px; border-radius:50%; border:3px solid white; margin-bottom:10px;}
+h2 {margin-bottom:10px;}
+
+/* BUTTONS */
+button {margin:10px; padding:10px 20px; border-radius:25px; border:none; cursor:pointer;}
+.yes {background:#00ffcc; box-shadow:0 0 10px #00ffcc;}
+.no {background:#ff4b5c; color:white; position:absolute; transition: all 0.3s ease;}
+
+/* HEARTS */
+.heart {position:absolute; color:pink; animation: float 6s linear infinite;}
+@keyframes float {0% {transform: translateY(100vh);} 100% {transform: translateY(-10vh);}}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <img src="your-photo.jpg">
+    <h2>💖 Shaista, Will You Be Mine? 💖</h2>
+    <p id="text"></p>
+    <button class="yes" onclick="yesClick()">Yes 💕</button>
+    <button class="no" id="noBtn">No 💔</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+// TYPEWRITER
+const msg = "Shaista... you are my happiness, my peace, my everything 💖";
+let i = 0;
+function typing() {
+    if(i<msg.length){
+        document.getElementById("text").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(typing,50);
+    }
+}
+typing();
+
+// NO BUTTON (Screen limit fix)
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+    const maxX = window.innerWidth - btnWidth - 20;
+    const maxY = window.innerHeight - btnHeight - 20;
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// FLOATING HEARTS (FIRST PAGE)
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*25+10)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+
+// YES CLICK
+function yesClick(){
+    document.body.innerHTML=`
+    <div class="scene">
+        <div class="moon"></div>
+        <h1 class="love">💖 I LOVE YOU SHAISTA 💖</h1>
+        <p class="line">You are my forever, my happiness, my everything ❤️</p>
+    </div>
+    `;
+
+    // ADD STYLE FOR SECOND PAGE
+    const style = document.createElement("style");
+    style.innerHTML=`
+    body {
+        margin:0; overflow:hidden;
+        background: linear-gradient(to top, #0b0c2a, #1d1f50, #4b6cb7);
+        font-family:'Segoe UI', sans-serif;
+    }
+    .scene {height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white; position:relative;}
+    .moon {position:absolute; top:10%; width:140px; height:140px; background:#fefefe; border-radius:50%; box-shadow:0 0 80px #fefefe; animation:pulse 3s infinite alternate;}
+    @keyframes pulse {from{transform:scale(1);} to{transform:scale(1.1);}}
+    .love {font-size:60px; font-weight:bold; color:#ff69b4; text-shadow:0 0 20px #ff69b4,0 0 30px #ff1493,0 0 40px #ff69b4; animation:zoom 2s ease forwards;}
+    .line {font-size:24px; margin-top:10px; opacity:0; color:#ffd700; text-shadow:0 0 10px #ffd700; animation:fade 3s forwards; animation-delay:1.5s;}
+    @keyframes zoom {from{transform:scale(0);opacity:0;} to{transform:scale(1);opacity:1;}}
+    @keyframes fade {to{opacity:1;}}
+    .star {position:absolute; width:2px; height:2px; background:white; border-radius:50%; animation:twinkle 2s infinite alternate;}
+    @keyframes twinkle {from{opacity:0.3;} to{opacity:1;}}
+    .heart {position:absolute; color:#ff4b5c; animation:floatUp 6s linear infinite;}
+    @keyframes floatUp {0%{transform:translateY(100vh);}100%{transform:translateY(-10vh);}}
+    `;
+    document.head.appendChild(style);
+
+    // STARS
+    for(let i=0;i<100;i++){
+        let star = document.createElement("div");
+        star.className="star";
+        star.style.top=Math.random()*100+"vh";
+        star.style.left=Math.random()*100+"vw";
+        star.style.width=star.style.height=(Math.random()*2+1)+"px";
+        document.body.appendChild(star);
+    }
+
+    // FLOATING HEARTS SECOND PAGE
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*30+15)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },250);
+
+    // CONFETTI
+    let end=Date.now()+4000;
+    (function frame(){
+        confetti({particleCount:8, spread:90, origin:{y:0.7}});
+        if(Date.now()<end){requestAnimationFrame(frame);}
+    })();
+}
+</script>
+
+</body>
+</html>
